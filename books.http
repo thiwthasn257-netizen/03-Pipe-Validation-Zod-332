@@ -1,0 +1,69 @@
+@host = http://localhost:3000/v1
+
+### List books
+GET {{host}}/books?page=1&limit=3
+
+### List books by category
+GET {{host}}/books?category=programming
+
+### Search books
+GET {{host}}/books/search?q=ระบบ
+
+### Find a book
+GET {{host}}/books/3
+
+### Create a book
+POST {{host}}/books
+Content-Type: application/json
+
+{
+  "title": "หนังสือทดสอบ",
+  "author": "ผู้ทดสอบ",
+  "category": "programming",
+  "price": 300,
+  "year": 2567
+}
+
+### Update a book
+PATCH {{host}}/books/3
+Content-Type: application/json
+
+{
+  "price": 350
+}
+
+### Delete a book
+DELETE {{host}}/books/3
+
+### Invalid page
+GET {{host}}/books?page=0
+
+### Invalid limit
+GET {{host}}/books?limit=100
+
+### Invalid category
+GET {{host}}/books?category=unknown
+
+### Empty search query
+GET {{host}}/books/search?q=
+
+### Invalid create body
+POST {{host}}/books
+Content-Type: application/json
+
+{
+  "title": "",
+  "author": "ผู้ทดสอบ",
+  "category": "unknown",
+  "price": -1,
+  "year": 2567
+}
+
+### Empty update body
+PATCH {{host}}/books/3
+Content-Type: application/json
+
+{}
+
+### Invalid book ID
+GET {{host}}/books/abc
